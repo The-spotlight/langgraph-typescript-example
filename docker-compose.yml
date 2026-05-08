@@ -1,0 +1,11 @@
+# LangGraph + TypeScript 示例 - 遵循 user_rule.md 容器化规范
+services:
+  langgraph-app:
+    build: .
+    container_name: langgraph-ts-example
+    stdin_open: true
+    tty: true
+    environment:
+      - LOG_LEVEL=info
+    # 可通过命令行传参，例如：docker compose run langgraph-app 请帮我分析这个问题
+    command: ["node", "dist/index.js", "请帮我总结一下 LangGraph 的用法"]
